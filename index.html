@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epic Account Portal Demo</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101116;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;display:grid;
+ place-items:center;padding:20px
+}
+.panel{
+ width:100%;max-width:430px;
+ background:#20232c;padding:35px;
+ border-radius:12px;text-align:center
+}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px}
+.subtitle{color:#aaa;margin-bottom:28px}
+input{
+ width:100%;padding:15px;margin:8px 0;
+ background:#15171e;border:1px solid #444;
+ border-radius:5px;color:white;font-size:15px
+}
+button{
+ width:100%;padding:15px;margin-top:12px;
+ border:0;border-radius:5px;
+ background:#2685ed;color:white;
+ font-weight:bold;cursor:pointer
+}
+button:hover{background:#116acb}
+.secondary{background:#414653}
+#message{margin-top:20px;line-height:1.5}
+.small{font-size:12px;color:#999;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="panel">
+ <div class="logo">GAME ACCOUNT</div>
+ <p class="subtitle">Independent Account Portal Demo</p>
+
+ <form id="loginForm">
+  <input id="username" placeholder="Demo username"
+   autocomplete="off" required>
+  <input id="password" type="password"
+   placeholder="Sample password" required>
+  <button type="submit">Sign In</button>
+ </form>
+
+ <button class="secondary" onclick="showRegister()">
+  Create Demo Account
+ </button>
+
+ <div id="message"></div>
+
+ <p class="small">
+  Educational demonstration. Not affiliated with Epic Games.
+  Never enter real gaming account credentials here.
+ </p>
+</div>
+
+<script>
+function saveActivity(username,result){
+ const logs=JSON.parse(
+  localStorage.getItem("portalActivity")||"[]"
+ );
+
+ logs.push({
+  username:username,
+  result:result,
+  time:new Date().toLocaleString()
+ });
+
+ localStorage.setItem(
+  "portalActivity",JSON.stringify(logs)
+ );
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const username=
+  document.getElementById("username").value.trim();
+
+ const password=
+  document.getElementById("password");
+
+ if(!username||!password.value)return;
+
+ // Demo only: never read, transmit, or store password contents.
+ saveActivity(username,"DEMO LOGIN ATTEMPT");
+
+ password.value="";
+
+ document.getElementById("message").textContent=
+  "Demo recorded. No real account was accessed.";
+});
+
+function showRegister(){
+ document.getElementById("message").textContent=
+  "Account registration will be added in the next step.";
+}
+</script>
+</body>
+</html>
